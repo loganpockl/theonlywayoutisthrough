@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Lighter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#e9e7e0;
+    --card:#f6f4ef;
+    --card-2:#f0ede6;
+    --ink:#23272e;
+    --ink-soft:#5d636b;
+    --ink-faint:#8c9097;
+    --line:#dcd7cc;
+    --line-soft:#e6e2d8;
+    --sage:#7f9587;
+    --sage-deep:#566b5f;
+    --sage-tint:#e6ece6;
+    --clay:#bd7a52;
+    --clay-tint:#f0e2d6;
+    --sky:#9fb3c4;
+    --sky-tint:#e4ebf0;
+    --radius:16px;
+    --radius-sm:11px;
+    --shadow:0 1px 2px rgba(30,37,54,.04), 0 8px 24px rgba(30,37,54,.06);
+    --maxw:720px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .display{font-family:"Fraunces",Georgia,serif;font-optical-sizing:auto;}
+  em.f{font-family:"Fraunces",Georgia,serif;font-style:italic;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px 80px;}
+
+  /* topbar */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(233,231,224,.88);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line-soft);
+    padding:14px 0 0;
+  }
+  .topbar-inner{max-width:var(--maxw);margin:0 auto;padding:0 18px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .brand{display:flex;align-items:baseline;gap:10px;}
+  .brand .mark{font-family:"Fraunces",serif;font-weight:500;font-size:21px;letter-spacing:-.01em;}
+  .brand .sub{font-size:12.5px;color:var(--ink-faint);letter-spacing:.04em;}
+  .gear{appearance:none;border:none;background:transparent;color:var(--ink-faint);cursor:pointer;font-size:18px;padding:4px 6px;border-radius:8px;line-height:1;}
+  .gear:hover{background:var(--card-2);color:var(--ink-soft);}
+
+  /* tabs */
+  .tabs{display:flex;gap:2px;overflow-x:auto;margin-top:12px;padding:0 0 0;scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    appearance:none;border:none;background:transparent;
+    color:var(--ink-faint);font-family:inherit;font-size:14px;font-weight:600;
+    padding:9px 13px 11px;cursor:pointer;white-space:nowrap;
+    border-bottom:2.5px solid transparent;letter-spacing:.005em;
+  }
+  .tab[aria-selected="true"]{color:var(--sage-deep);border-bottom-color:var(--sage);}
+  .tab:hover{color:var(--ink-soft);}
+
+  /* hero */
+  .hero{padding:34px 4px 14px;}
+  .hero .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;}
+  .hero h1{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(28px,6.4vw,40px);line-height:1.12;letter-spacing:-.015em;margin:0 0 14px;}
+  .hero h1 em{font-style:italic;color:var(--sage-deep);}
+  .hero p{color:var(--ink-soft);font-size:16.5px;max-width:54ch;margin:0;}
+
+  section.panel{display:none;animation:fade .4s ease;}
+  section.panel.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 20px;margin:16px 0;}
+  .card h2{font-family:"Fraunces",serif;font-weight:500;font-size:21px;letter-spacing:-.01em;margin:0 0 4px;}
+  .card .lead{color:var(--ink-soft);font-size:15px;margin:0 0 16px;}
+  .card h3{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--ink-soft);margin:18px 0 8px;text-transform:uppercase;font-size:12.5px;}
+
+  label.q{display:block;font-weight:600;font-size:15.5px;margin:16px 0 7px;color:var(--ink);}
+  label.q .why{display:block;font-weight:400;font-size:13.5px;color:var(--ink-faint);margin-top:2px;line-height:1.45;}
+  textarea,input[type=text]{
+    width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+    color:var(--ink);font-family:inherit;font-size:15.5px;line-height:1.6;padding:12px 13px;resize:vertical;
+  }
+  textarea:focus,input[type=text]:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-tint);}
+  textarea{min-height:74px;}
+
+  .saverow{display:flex;align-items:center;gap:12px;margin-top:18px;}
+  .btn{appearance:none;border:none;border-radius:999px;font-family:inherit;font-weight:600;font-size:14.5px;cursor:pointer;padding:11px 20px;}
+  .btn.primary{background:var(--sage-deep);color:#fff;}
+  .btn.primary:hover{background:#48584f;}
+  .btn.ghost{background:transparent;color:var(--ink-faint);padding:11px 8px;}
+  .btn.ghost:hover{color:var(--ink-soft);}
+  .saved{font-size:13.5px;color:var(--sage-deep);opacity:0;transition:opacity .3s;}
+  .saved.show{opacity:1;}
+
+  /* enoughness — the signature element */
+  .enough{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 50% 120%, var(--sage-tint) 0%, transparent 60%),
+      var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px 24px;margin:16px 0;
+  }
+  .enough .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);margin-bottom:10px;}
+  .enough blockquote{font-family:"Fraunces",serif;font-style:italic;font-size:19px;line-height:1.5;color:var(--ink);margin:0;letter-spacing:-.005em;}
+  .enough .src{font-size:13px;color:var(--ink-faint);margin-top:12px;}
+
+  /* lists: capture chips */
+  .seed{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 6px;}
+  .chip{background:var(--card-2);border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;font-size:13px;padding:5px 12px;cursor:pointer;font-weight:500;}
+  .chip:hover{border-color:var(--sage);color:var(--sage-deep);}
+
+  /* layer items */
+  .layeritem{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line-soft);}
+  .layeritem:last-child{border-bottom:none;}
+  .layeritem .tx{flex:1;}
+  .layeritem .tx .what{font-weight:600;font-size:15.5px;}
+  .layeritem .tx .note{font-size:13.5px;color:var(--ink-faint);margin-top:2px;}
+  .setdown{appearance:none;border:1px solid var(--line);background:var(--card-2);border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);padding:6px 13px;cursor:pointer;white-space:nowrap;}
+  .setdown:hover{border-color:var(--sage);color:var(--sage-deep);}
+  .setdown.done{background:var(--sage-deep);color:#fff;border-color:var(--sage-deep);}
+
+  .divider{height:1px;background:var(--line-soft);margin:22px 0;border:none;}
+  .micro{font-size:13.5px;color:var(--ink-faint);line-height:1.5;}
+  .pill{display:inline-block;background:var(--clay-tint);color:var(--clay);font-size:12px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:999px;text-transform:uppercase;}
+
+  /* two of, not thirty */
+  .twohills{display:grid;gap:12px;}
+  .hill{background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 14px 6px;}
+  .hill label{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--sage-deep);}
+
+  /* code of self preview */
+  .code-line{padding:13px 0;border-bottom:1px solid var(--line-soft);}
+  .code-line:last-child{border-bottom:none;}
+  .code-line .n{font-family:"Fraunces",serif;font-style:italic;color:var(--sage-deep);font-size:15px;margin-right:7px;}
+
+  /* settings sheet */
+  .sheet-bg{position:fixed;inset:0;background:rgba(30,37,54,.32);backdrop-filter:blur(2px);z-index:50;display:none;}
+  .sheet-bg.open{display:block;}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:var(--maxw);background:var(--card);border-radius:18px 18px 0 0;border:1px solid var(--line);box-shadow:0 -10px 40px rgba(30,37,54,.18);z-index:51;padding:8px 20px calc(26px + env(safe-area-inset-bottom));display:none;}
+  .sheet.open{display:block;animation:up .28s ease;}
+  @keyframes up{from{transform:translate(-50%,20px);opacity:.4;}to{transform:translate(-50%,0);opacity:1;}}
+  .grab{width:38px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 14px;}
+  .sheet h3{font-family:"Fraunces",serif;font-weight:500;font-size:18px;margin:0 0 4px;}
+  .sheet .micro{margin-bottom:14px;}
+
+  .loading{display:flex;align-items:center;justify-content:center;min-height:60vh;color:var(--ink-faint);font-family:"Fraunces",serif;font-style:italic;font-size:18px;}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+
+<div id="loading" class="loading">a quieter place…</div>
+
+<div id="app" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="mark display">Lighter</span>
+        <span class="sub" id="dateline"></span>
+      </div>
+      <button class="gear" id="gearBtn" aria-label="Settings">⚙</button>
+    </div>
+    <div class="topbar-inner">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="enough" aria-selected="true">Enough</button>
+        <button class="tab" role="tab" data-tab="down">Put Down</button>
+        <button class="tab" role="tab" data-tab="clear">Clear</button>
+        <button class="tab" role="tab" data-tab="few">Fewer, Truer</button>
+        <button class="tab" role="tab" data-tab="code">Code of Self</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- ENOUGH -->
+    <section class="panel active" id="tab-enough" role="tabpanel">
+      <div class="hero">
+        <div class="eyebrow">Before anything</div>
+        <h1 class="display">You don't have to <em>earn</em> today.</h1>
+        <p>This isn't a place to optimize. It's a place to put things down. Start here, on the days you forget.</p>
+      </div>
+
+      <div class="enough">
+        <div class="tag">A reminder, not a task</div>
+        <blockquote id="enoughLine">The debt was fictional from the start. You've paid it many times over.</blockquote>
+        <div class="src">Tap for another →</div>
+      </div>
+
+      <div class="card">
+        <h2 class="display">Who I already am</h2>
+        <p class="lead">Not who you're becoming. Who you are on an ordinary Tuesday, before you've accomplished anything that day. Write it once, return when you forget.</p>
+        <label class="q">The version of me that needs nothing added
+          <span class="why">Messy is fine. This is the one that's allowed to just exist.</span>
+        </label>
+        <textarea id="who" placeholder="On a Tuesday, before I've done anything, I am…"></textarea>
+        <div class="saverow">
+          <button class="btn primary" data-save="who">Keep this</button>
+          <span class="saved" id="saved-who">kept</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="display">Three things that were already enough today</h2>
+        <p class="lead">Not accomplished. <em class="f">Experienced.</em> The distinction is the whole point.</p>
+        <textarea id="enough3" placeholder="1.&#10;2.&#10;3."></textarea>
+        <div class="saverow">
+          <button class="btn primary" data-save="enough3">Keep this</button>
+          <span class="saved" id="saved-enough3">kept</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUT DOWN -->
+    <section class="panel" id="tab-down" role="tabpanel">
+      <div class="hero">
+        <div class="eyebrow">Subtraction, on purpose</div>
+        <h1 class="display">What's actually <em>heavy?</em></h1>
+        <p>Anyone can do more. Doing less — trusting the person left over is enough — is the rep you've never practiced. This is where you practice it.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="display">The layers</h2>
+        <p class="lead">Things you took on to feel like enough. Name one, then — only when you're ready — set it down. Nothing here counts your progress. Setting something down isn't quitting it forever; it's letting your hands rest.</p>
+
+        <div id="layerList"></div>
+
+        <hr class="divider" />
+        <label class="q">Add a layer
+          <span class="why">The one that, if you set it down tonight, loosens something in your chest.</span>
+        </label>
+        <input type="text" id="layerWhat" placeholder="e.g. being the one who always has the answer" />
+        <input type="text" id="layerNote" placeholder="optional — what it costs you" style="margin-top:8px;" />
+        <div class="saverow">
+          <button class="btn primary" id="addLayer">Add it</button>
+        </div>
+      </div>
+
+      <div class="enough">
+        <div class="tag">When it feels like quitting</div>
+        <blockquote>Setting something down is not the same as failing at it. It's choosing where your hands go.</blockquote>
+      </div>
+    </section>
+
+    <!-- CLEAR -->
+    <section class="panel" id="tab-clear" role="tabpanel">
+      <div class="hero">
+        <div class="eyebrow">Out of your head</div>
+        <h1 class="display">The <em>brain dump.</em></h1>
+        <p>Capturing and deciding are two different jobs. A time-blind brain shouldn't try to do both at once. Empty it here. Decide later, or not at all.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="display">Everything that's circling</h2>
+        <p class="lead">No order. No categories. Just get it out so it stops costing you attention to hold.</p>
+        <textarea id="dump" placeholder="Let it all spill. Tasks, worries, half-thoughts, the thing you keep meaning to do…" style="min-height:160px;"></textarea>
+        <div class="saverow">
+          <button class="btn primary" data-save="dump">Save the dump</button>
+          <button class="btn ghost" id="clearDump">Clear the page</button>
+          <span class="saved" id="saved-dump">saved</span>
+        </div>
+        <hr class="divider" />
+        <p class="micro">Once it's down, most of it can wait. Some of it can <strong>drop</strong> entirely. Ask of each line: <em class="f">does this actually deserve access to my mind today?</em> Many things demand attention they haven't earned.</p>
+      </div>
+    </section>
+
+    <!-- FEWER, TRUER -->
+    <section class="panel" id="tab-few" role="tabpanel">
+      <div class="hero">
+        <div class="eyebrow">Two hills, not thirty items</div>
+        <h1 class="display">Fewer, <em>truer.</em></h1>
+        <p>A list of thirty values is a list nobody lives by. Find the two you'd defend on a hard day. Let the rest go — half of them were the imagined evaluator's anyway.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="display">The two I'd die on a hill for</h2>
+        <p class="lead">If everything else fell away — the titles, the systems, the proving — these two remain.</p>
+        <div class="twohills">
+          <div class="hill">
+            <label>The first</label>
+            <input type="text" id="hill1" placeholder="one word, or a short phrase" style="margin-top:6px;border:none;background:transparent;padding-left:0;" />
+          </div>
+          <div class="hill">
+            <label>The second</label>
+            <input type="text" id="hill2" placeholder="one word, or a short phrase" style="margin-top:6px;border:none;background:transparent;padding-left:0;" />
+          </div>
+        </div>
+        <div class="saverow">
+          <button class="btn primary" data-save="hills">Keep these</button>
+          <span class="saved" id="saved-hills">kept</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="display">One true thing for today</h2>
+        <p class="lead">Not three priorities. Not a plan. One thing that, if it's the only thing, the day still counted.</p>
+        <input type="text" id="oneTrue" placeholder="Today, the one thing is…" />
+        <div class="saverow">
+          <button class="btn primary" data-save="oneTrue">Set it</button>
+          <span class="saved" id="saved-oneTrue">set</span>
+        </div>
+        <hr class="divider" />
+        <p class="micro"><span class="pill">the filter</span> &nbsp;Five years from now, will this matter? Does it move me toward the life I want? Am I acting from values, or from anxiety? &nbsp;If it's anxiety — pause.</p>
+      </div>
+    </section>
+
+    <!-- CODE OF SELF -->
+    <section class="panel" id="tab-code" role="tabpanel">
+      <div class="hero">
+        <div class="eyebrow">One page, not a manual</div>
+        <h1 class="display">Code of <em>self.</em></h1>
+        <p>Not a code of conduct — a list of things to do. A code of self: who you already are, and what you refuse to abandon under pressure to prove you're enough. Written from a person your daughter would want to become, not a standard she'd flinch from.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="display">A starting draft</h2>
+        <p class="lead">Yours to rewrite entirely. These are seeds, in your voice — warm, not drill-sergeant. Edit freely; it saves as you go.</p>
+        <textarea id="code" style="min-height:300px;" placeholder="Write your own…"></textarea>
+        <div class="saverow">
+          <button class="btn primary" data-save="code">Keep my code</button>
+          <button class="btn ghost" id="seedCode">Use the starting draft</button>
+          <span class="saved" id="saved-code">kept</span>
+        </div>
+      </div>
+
+      <div class="enough">
+        <div class="tag">The test for every line</div>
+        <blockquote>Would I want my daughter to read this at thirty-four and recognize her mother — or measure herself against it and come up short?</blockquote>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- settings -->
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <h3 class="display">Settings</h3>
+  <p class="micro">Everything you write here saves privately to this device only. Nothing uploads anywhere. No streaks, no scores — there is nothing here to fall behind on.</p>
+  <label class="q">Your name <span class="why">Only if you want it. Used once, gently.</span></label>
+  <input type="text" id="nameInput" placeholder="optional" />
+  <div class="saverow">
+    <button class="btn primary" id="saveName">Save</button>
+  </div>
+  <hr class="divider" />
+  <label class="q">Gather everything <span class="why">Copy all your entries somewhere safe.</span></label>
+  <textarea id="exportBox" readonly placeholder="Tap Gather to collect everything here…"></textarea>
+  <div class="saverow">
+    <button class="btn primary" id="exportBtn">Gather</button>
+    <button class="btn ghost" id="resetBtn">Erase everything</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- storage ---------- */
+  const KEY="lighter:";
+  const mem={};
+  const store={
+    async get(k){ try{ const r=await window.storage?.get(KEY+k); return r?JSON.parse(r.value):(mem[k]??null);}catch(e){ return mem[k]??null; } },
+    async set(k,v){ mem[k]=v; try{ await window.storage?.set(KEY+k, JSON.stringify(v)); }catch(e){} },
+    async del(k){ delete mem[k]; try{ await window.storage?.delete(KEY+k);}catch(e){} },
+    async list(){ try{ const r=await window.storage?.list(KEY); return (r?.keys||[]).map(x=>x.replace(KEY,"")); }catch(e){ return Object.keys(mem); } }
+  };
+
+  /* ---------- helpers ---------- */
+  const $=s=>document.querySelector(s);
+  const $$=s=>Array.from(document.querySelectorAll(s));
+  function prettyDate(){
+    return new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  }
+  function flash(id){ const el=$("#saved-"+id); if(!el)return; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1400); }
+  function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+  /* ---------- tabs ---------- */
+  $$(".tab").forEach(t=>{
+    t.addEventListener("click",()=>{
+      $$(".tab").forEach(x=>x.setAttribute("aria-selected","false"));
+      t.setAttribute("aria-selected","true");
+      $$(".panel").forEach(p=>p.classList.remove("active"));
+      $("#tab-"+t.dataset.tab).classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+
+  /* ---------- simple field save/load ---------- */
+  const fields=["who","enough3","dump","oneTrue","code"];
+  fields.forEach(f=>{
+    const el=$("#"+f); if(!el)return;
+    el.addEventListener("input",()=>{ store.set(f, el.value); });
+  });
+  $$("[data-save]").forEach(b=>{
+    b.addEventListener("click",async()=>{
+      const f=b.dataset.save;
+      if(f==="hills"){ await store.set("hill1",$("#hill1").value); await store.set("hill2",$("#hill2").value); flash("hills"); return; }
+      const el=$("#"+f); if(el){ await store.set(f, el.value); flash(f); }
+    });
+  });
+
+  /* hills inputs autosave */
+  ["hill1","hill2"].forEach(id=>{ const el=$("#"+id); el&&el.addEventListener("input",()=>store.set(id,el.value)); });
+
+  /* clear dump */
+  $("#clearDump").addEventListener("click",()=>{ if(confirm("Clear this page? Save it first if you want to keep it.")){ $("#dump").value=""; store.set("dump",""); } });
+
+  /* ---------- enoughness lines ---------- */
+  const LINES=[
+    "The debt was fictional from the start. You've paid it many times over.",
+    "Nothing needs fixing right now. Nothing needs proving right now.",
+    "You are not becoming her. You're her, tired, looking for one more project to prove it.",
+    "Carrying the weight alone was never proof of strength — only proof you got used to being tired.",
+    "Your value is inherent. Your contributions express it; they don't earn it.",
+    "What matters most is not how much you carry, but whether you're carrying the right things.",
+    "Consistency over intensity. Progress over perfection. Presence over proof.",
+    "The child who decided she wasn't enough was wrong. Not kindly — factually.",
+    "You can stop now. Not because you finished. Because you were always allowed to.",
+    "Rest is not the reward for becoming enough. It's the proof you already are."
+  ];
+  let li=0;
+  $("#enoughLine").parentElement.addEventListener("click",()=>{
+    li=(li+1)%LINES.length; const el=$("#enoughLine");
+    el.style.opacity=0; setTimeout(()=>{ el.textContent=LINES[li]; el.style.opacity=1; },180);
+  });
+  $("#enoughLine").parentElement.style.cursor="pointer";
+  $("#enoughLine").style.transition="opacity .18s";
+
+  /* ---------- layers ---------- */
+  let layers=[];
+  function renderLayers(){
+    const box=$("#layerList");
+    if(!layers.length){ box.innerHTML='<p class="micro" style="padding:6px 0;">Nothing added yet. The first layer is usually the one you\'re most tired of carrying.</p>'; return; }
+    box.innerHTML=layers.map((l,i)=>`
+      <div class="layeritem">
+        <div class="tx">
+          <div class="what">${esc(l.what)}</div>
+          ${l.note?`<div class="note">${esc(l.note)}</div>`:""}
+        </div>
+        <button class="setdown ${l.down?'done':''}" data-i="${i}">${l.down?'set down ✓':'set down'}</button>
+      </div>`).join("");
+    box.querySelectorAll(".setdown").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        const i=+btn.dataset.i; layers[i].down=!layers[i].down; store.set("layers",layers); renderLayers();
+      });
+    });
+  }
+  $("#addLayer").addEventListener("click",()=>{
+    const what=$("#layerWhat").value.trim(); if(!what)return;
+    layers.unshift({what,note:$("#layerNote").value.trim(),down:false});
+    $("#layerWhat").value=""; $("#layerNote").value="";
+    store.set("layers",layers); renderLayers();
+  });
+
+  /* ---------- code of self seed ---------- */
+  const CODE_SEED=
+`I am enough before I do anything today. My worth is not the sum of what I carry.
+
+I protect my attention. Not everything that demands it has earned it.
+
+I let people experience their own consequences. Their growth is not mine to do for them.
+
+I choose presence over proof. The childhood happening in front of me matters more than the perfect one I'm planning.
+
+I am allowed to put things down. Setting something down is choosing where my hands go, not failing at it.
+
+I speak to myself the way I'd speak to my daughter — honest, warm, never with contempt.
+
+I act from my values, not from my anxiety. When I can't tell which, I pause.
+
+When I fall short, I return. I don't spiral, and I don't earn my way back. I just return.`;
+  $("#seedCode").addEventListener("click",()=>{
+    const el=$("#code");
+    if(el.value.trim() && !confirm("Replace what's there with the starting draft?")) return;
+    el.value=CODE_SEED; store.set("code",CODE_SEED); flash("code");
+  });
+
+  /* ---------- settings ---------- */
+  function openSheet(o){ $("#sheet").classList.toggle("open",o); $("#sheetBg").classList.toggle("open",o); }
+  $("#gearBtn").addEventListener("click",()=>openSheet(true));
+  $("#sheetBg").addEventListener("click",()=>openSheet(false));
+  $("#saveName").addEventListener("click",async()=>{ await store.set("name",$("#nameInput").value.trim()); openSheet(false); paintName(); });
+  $("#exportBtn").addEventListener("click",async()=>{
+    const keys=await store.list(); const dump={};
+    for(const k of keys){ dump[k]=await store.get(k); }
+    $("#exportBox").value=JSON.stringify(dump,null,2);
+  });
+  $("#resetBtn").addEventListener("click",async()=>{
+    if(!confirm("Erase everything saved in Lighter? This can't be undone.")) return;
+    const keys=await store.list(); for(const k of keys){ await store.del(k); } location.reload();
+  });
+
+  function paintName(){
+    const n=mem.name;
+    const dl=$("#dateline");
+    dl.textContent = prettyDate();
+  }
+
+  /* ---------- init ---------- */
+  (async function init(){
+    $("#dateline").textContent=prettyDate();
+    for(const f of [...fields,"hill1","hill2","name"]){ const v=await store.get(f); if(v!=null) mem[f]=v; }
+    fields.forEach(f=>{ const el=$("#"+f); if(el && mem[f]!=null) el.value=mem[f]; });
+    ["hill1","hill2"].forEach(id=>{ const el=$("#"+id); if(el&&mem[id]!=null) el.value=mem[id]; });
+    if(mem.name!=null) $("#nameInput").value=mem.name;
+    layers=(await store.get("layers"))||[]; renderLayers();
+    $("#loading").style.display="none"; $("#app").style.display="block";
+  })();
+
+})();
+</script>
+</body>
+</html>
